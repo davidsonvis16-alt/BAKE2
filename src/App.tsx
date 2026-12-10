@@ -69,6 +69,7 @@ export default function App() {
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
 
   useEffect(() => {
@@ -329,12 +330,14 @@ export default function App() {
     <CartAnimationProvider>
       <div className="flex min-h-screen flex-col overflow-x-clip bg-bm-cream font-sans text-bm-ink selection:bg-bm-orange selection:text-bm-ink">
         <Navbar
-          cartCount={totalCartCount}
           wishlistCount={wishlistIds.length}
           activePage={activePage}
           onNavigate={navigate}
-          onOpenCart={() => setIsCartOpen(true)}
           onOpenWishlist={() => setIsWishlistOpen(true)}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          menuOpen={isMoreOpen}
+          onMenuOpenChange={setIsMoreOpen}
         />
         <main className="flex-1">{page}</main>
         <Footer />
@@ -343,8 +346,10 @@ export default function App() {
       <MobileBottomNav
         activePage={activePage}
         cartCount={totalCartCount}
+        moreOpen={isMoreOpen}
         onNavigate={navigate}
         onOpenCart={() => setIsCartOpen(true)}
+        onOpenMore={() => setIsMoreOpen(true)}
       />
       <CartDock cartItems={cartItems} hidden={isCartOpen || isWishlistOpen} onOpenCart={() => setIsCartOpen(true)} />
 

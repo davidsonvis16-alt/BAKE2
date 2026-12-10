@@ -207,7 +207,7 @@ export const MenuBrowser: React.FC<MenuBrowserProps> = ({
       )}
 
       {/* Sticky category tabs */}
-      <div ref={tabBarRef} className="sticky top-16 z-30 border-b border-bm-line bg-bm-cream/90 backdrop-blur-xl lg:top-[72px]">
+      <div ref={tabBarRef} className="sticky top-16 z-30 md:top-[108px] border-b border-bm-line bg-bm-cream/90 backdrop-blur-xl lg:top-[72px]">
         <div className="relative mx-auto flex max-w-[1320px] items-center gap-1 px-1 sm:px-4 lg:px-6">
           <TabArrow direction="left" onClick={() => tabScrollRef.current?.scrollBy({ left: -320, behavior: 'smooth' })} />
           <div

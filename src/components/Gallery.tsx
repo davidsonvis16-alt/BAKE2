@@ -126,7 +126,7 @@ const StickyNoteCard: React.FC<{
     aria-label={`Open photo: ${label}`}
   >
     <Washi index={index} />
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#f8f1e5]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#f1e9dc]">
       <ImageWithSkeleton
         src={src}
         alt={alt}
@@ -158,7 +158,7 @@ const StickyNoteHero: React.FC<{ onOpen: (src: string) => void }> = ({ onOpen })
 
   return (
     <div ref={heroRef} className="relative h-[105vh] sm:h-[108vh]">
-      <div className="sticky top-0 h-[85vh] sm:h-[80vh] overflow-hidden bg-[#fdfaf3]">
+      <div className="sticky top-0 h-[85vh] sm:h-[80vh] overflow-hidden bg-[#f7f3ec]">
         {/* corkboard texture */}
         <div
           className="absolute inset-0 opacity-[0.05] pointer-events-none"
@@ -240,13 +240,13 @@ const CorkCard: React.FC<{
     aria-label={`Open photo: ${label}`}
   >
     <Washi index={index} />
-    <div className="relative overflow-hidden rounded-[2px] bg-[#f8f1e5]">
+    <div className="relative overflow-hidden rounded-[2px] bg-[#f1e9dc]">
       <ImageWithSkeleton
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
-        containerClassName="w-full overflow-hidden bg-[#f8f1e5]"
+        containerClassName="w-full overflow-hidden bg-[#f1e9dc]"
         className="w-full h-auto object-cover transition duration-500 group-hover:scale-105"
       />
     </div>
@@ -375,15 +375,15 @@ export const Gallery: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#fdfaf3] pb-20">
+    <div className="min-h-screen bg-[#f7f3ec] pb-20">
       <StickyNoteHero onOpen={setLightboxSrc} />
 
       {/* This section's opaque background is what makes the pinned stack
           above appear to slide away and disappear behind it while scrolling. */}
-      <div className="relative z-30 bg-[#fdfaf3] rounded-t-[32px] shadow-[0_-20px_40px_rgba(26,18,11,0.08)]">
+      <div className="relative z-30 bg-[#f7f3ec] rounded-t-[32px] shadow-[0_-20px_40px_rgba(26,18,11,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 lg:pt-14">
           {/* Category Filter */}
-          <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-4 bg-[#fdfaf3]/95 backdrop-blur-sm border-b border-[#e6d3c2]/70">
+          <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-4 bg-[#f7f3ec]/95 backdrop-blur-sm border-b border-[#e6d3c2]/70">
             <div className="flex flex-wrap gap-2">
               {galleryCategories.map((category) => {
                 const isActive = selectedCategory === category.id;

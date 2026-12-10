@@ -2,7 +2,7 @@ import React from 'react';
 
 export const About: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#fdfaf3] pb-20">
+    <div className="min-h-screen bg-[#f7f3ec] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
         <div className="max-w-3xl">
           <span className="text-[10px] font-black uppercase tracking-widest text-[#74747d]">
@@ -21,7 +21,7 @@ export const About: React.FC = () => {
         {/* Brand Story */}
         <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="bg-white rounded-2xl border border-[#e6d3c2] overflow-hidden shadow-sm">
-            <div className="aspect-[4/3] overflow-hidden bg-[#f8f1e5]">
+            <div className="aspect-[4/3] overflow-hidden bg-[#f1e9dc]">
               <img
                 src="/open-kitchen.jpeg"
                 alt="Chefs preparing fresh food in BakeMart's open kitchen in Nakuru"

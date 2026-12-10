@@ -16,7 +16,7 @@ export const ProductCardSkeleton: React.FC = () => {
       {/* Image area skeleton */}
       <div className="relative w-full aspect-[4/3] bg-[#e6d3c2] animate-pulse">
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-16 h-16 rounded-full bg-[#fdfaf3]/40" />
+          <div className="w-16 h-16 rounded-full bg-[#f7f3ec]/40" />
         </div>
       </div>
 
@@ -37,7 +37,7 @@ export const ProductCardSkeleton: React.FC = () => {
         </div>
 
         {/* Option Selector Pill */}
-        <div className="mt-3 flex gap-1.5 bg-[#fdfaf3] p-1 rounded-xl border border-[#e6d3c2]">
+        <div className="mt-3 flex gap-1.5 bg-[#f7f3ec] p-1 rounded-xl border border-[#e6d3c2]">
           <Skeleton className="h-5 flex-1 rounded-lg" />
           <Skeleton className="h-5 flex-1 rounded-lg" />
         </div>
@@ -62,7 +62,7 @@ export const CategoryCardSkeleton: React.FC = () => {
       {/* Hero Image Box Skeleton */}
       <div className="relative h-44 sm:h-52 w-full bg-[#e6d3c2] animate-pulse">
         <div className="absolute top-3 right-3">
-          <Skeleton className="h-5 w-16 rounded-full bg-[#fdfaf3]/40" />
+          <Skeleton className="h-5 w-16 rounded-full bg-[#f7f3ec]/40" />
         </div>
       </div>
 

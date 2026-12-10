@@ -28,7 +28,7 @@ export const CartDock: React.FC<CartDockProps> = ({ cartItems, hidden, onOpenCar
       <AnimatePresence>
         {showBar && (
           <motion.div
-            className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 lg:inset-x-auto lg:bottom-6 lg:left-1/2 lg:w-[460px] lg:-translate-x-1/2"
+            className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 md:inset-x-auto md:bottom-6 md:left-1/2 md:w-[460px] md:-translate-x-1/2"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
@@ -68,7 +68,7 @@ export const CartDock: React.FC<CartDockProps> = ({ cartItems, hidden, onOpenCar
         target="_blank"
         rel="noreferrer"
         aria-label="Order on WhatsApp"
-        className={`group fixed right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-[#25D366] px-4 text-white shadow-[0_12px_28px_-12px_rgba(0,0,0,0.5)] transition-[bottom] duration-300 lg:bottom-6 lg:right-6 ${
+        className={`group fixed right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-[#25D366] px-4 text-white shadow-[0_12px_28px_-12px_rgba(0,0,0,0.5)] transition-[bottom] duration-300 md:bottom-6 md:right-6 ${
           showBar ? 'bottom-[calc(9.5rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(5rem+env(safe-area-inset-bottom))]'
         }`}
       >

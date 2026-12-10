@@ -69,7 +69,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
     try {
       const html2canvas = (await import('html2canvas')).default;
       const canvas = await html2canvas(ticketRef.current, {
-        backgroundColor: '#fdfaf3',
+        backgroundColor: '#f7f3ec',
         scale: 2,
         useCORS: true,
         ignoreElements: (el) => el.classList.contains('no-capture'),
@@ -94,7 +94,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
         className="w-full max-w-sm max-h-[90vh] overflow-y-auto"
         style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.35))' }}
       >
-        <div ref={ticketRef} className="relative bg-[#fdfaf3] rounded-t-2xl overflow-hidden">
+        <div ref={ticketRef} className="relative bg-[#f7f3ec] rounded-t-2xl overflow-hidden">
           {/* Ticket Header */}
           <div
             className="relative text-white p-5 flex items-center justify-between overflow-hidden"
@@ -139,7 +139,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5 ${
-                  orderType === 'delivery' ? 'bg-blue-50 text-blue-700' : 'bg-[#f8f1e5] text-[#000000]'
+                  orderType === 'delivery' ? 'bg-blue-50 text-blue-700' : 'bg-[#f1e9dc] text-[#000000]'
                 }`}>
                   {orderType === 'delivery' ? 'Delivery' : 'Pickup'}
                 </span>
@@ -175,7 +175,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
                 return (
                   <div key={ci.id} className="flex items-center gap-3">
                     {ci.item.image && (
-                      <div className="w-11 h-11 rounded-lg overflow-hidden bg-[#f8f1e5] shrink-0">
+                      <div className="w-11 h-11 rounded-lg overflow-hidden bg-[#f1e9dc] shrink-0">
                         <img
                           src={ci.item.image}
                           alt={ci.item.name}
@@ -319,7 +319,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
               </div>
               <button
                 onClick={onClose}
-                className="w-full bg-white hover:bg-[#f8f1e5] text-[#000000] border-2 border-[#e6d3c2] text-sm font-bold py-3 rounded-full transition-all"
+                className="w-full bg-white hover:bg-[#f1e9dc] text-[#000000] border-2 border-[#e6d3c2] text-sm font-bold py-3 rounded-full transition-all"
               >
                 Close
               </button>
@@ -331,7 +331,7 @@ export const OrderTicket: React.FC<OrderTicketProps> = ({
             className="h-4 w-full no-capture"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, #fdfaf3 25%, transparent 25%), linear-gradient(225deg, #fdfaf3 25%, transparent 25%)',
+                'linear-gradient(135deg, #f7f3ec 25%, transparent 25%), linear-gradient(225deg, #f7f3ec 25%, transparent 25%)',
               backgroundPosition: 'bottom left',
               backgroundSize: '16px 16px',
               backgroundRepeat: 'repeat-x',

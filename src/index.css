@@ -6,8 +6,8 @@
   /* ========= BAKEMART DESIGN SYSTEM COLORS ========= */
   --color-espresso: #121214;
   --color-warm-black: #08080a;
-  --color-cream: #f8f1e5;
-  --color-ivory: #fdfaf3;
+  --color-cream: #f1e9dc;
+  --color-ivory: #f7f3ec;
   --color-paper: #ffffff;
 
   --color-gold: #d4a35a;
@@ -32,11 +32,11 @@
   --color-bm-ink: #0a0a0b;
   --color-bm-coal: #141416;
   --color-bm-ember: #1e1e21;
-  --color-bm-orange: #f7941d;
-  --color-bm-orange-hot: #ff7a00;
+  --color-bm-orange: #d98a3a;
+  --color-bm-orange-hot: #c97a2c;
   --color-bm-flame: #c2410c;
   --color-bm-gold: #ffc24b;
-  --color-bm-cream: #fff7ea;
+  --color-bm-cream: #f4ede2;
   --color-bm-sand: #f3e6d0;
   --color-bm-line: #e7d6bc;
   --color-bm-muted: #6a6a72;
@@ -1067,7 +1067,7 @@ html {
   position: relative;
   height: 210px;
   overflow: hidden;
-  background-color: #f8f1e5;
+  background-color: #f1e9dc;
 }
 @media (max-width: 640px) {
   .premium-card-image {
@@ -1100,7 +1100,7 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f8f1e5;
+  background-color: #f1e9dc;
   font-size: 2.5rem;
 }
 
@@ -2044,7 +2044,7 @@ html {
   font-size: 2rem;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: #fdfaf3;
+  color: #f7f3ec;
   margin-bottom: 1rem;
 }
 @media (min-width: 640px) {
@@ -2079,7 +2079,7 @@ html {
   font-size: inherit;
 }
 .menu-page-link:hover {
-  color: #f8f1e5;
+  color: #f1e9dc;
 }
 @media (min-width: 1024px) {
   .menu-page-description {
@@ -2117,7 +2117,7 @@ html {
 }
 .menu-page-btn-secondary {
   background-color: rgba(250, 243, 231, 0.15);
-  color: #fdfaf3;
+  color: #f7f3ec;
   border: 1px solid rgba(230, 211, 194, 0.6);
   font-weight: 700;
   font-size: 0.875rem;
@@ -2193,7 +2193,7 @@ html {
   border-radius: 1.25rem;
   overflow: hidden;
   border: 1px solid #e6d3c2;
-  background: #f8f1e5;
+  background: #f1e9dc;
   aspect-ratio: 16 / 9;
 }
 .menu-map-embed iframe {
@@ -2203,7 +2203,7 @@ html {
   position: sticky;
   top: 5rem;
   z-index: 30;
-  background-color: #fdfaf3;
+  background-color: #f7f3ec;
   border-bottom: 1px solid #e6d3c2;
   padding: 0.75rem 0;
 }
@@ -2247,7 +2247,7 @@ html {
   font-size: 0.75rem;
   font-weight: 700;
   border: 1px solid #e6d3c2;
-  background-color: #fdfaf3;
+  background-color: #f7f3ec;
   color: #000000;
   cursor: pointer;
   white-space: nowrap;
@@ -2423,18 +2423,14 @@ html {
   mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
 /* Drawn 3D block letters: white face, stepped grey sides, soft ground shadow. Steps are in em so depth scales with the type. */
-.bm-extrude {
-  text-shadow:
-    0.006em 0.006em 0 #d6d6d6,
-    0.012em 0.012em 0 #c4c4c4,
-    0.018em 0.018em 0 #b2b2b2,
-    0.024em 0.024em 0 #a0a0a0,
-    0.03em 0.03em 0 #8e8e8e,
-    0.036em 0.036em 0 #7c7c7c,
-    0.042em 0.042em 0 #6a6a6a,
-    0.048em 0.048em 0 #585858,
-    0.054em 0.054em 0 #464646,
-    0.06em 0.078em 0.05em rgba(0, 0, 0, 0.65);
+.bm-carve {
+  /* Engraved into the slab: glyphs are deeper (darker) at the top, the top lip
+     falls into shadow and the bottom lip catches the light. */
+  background: linear-gradient(180deg, #000 0%, #050506 55%, #0d0d0f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 -0.006em 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 0.01em 0 rgba(255, 255, 255, 0.16));
 }
 @media (prefers-reduced-motion: reduce) {
   .bm-marquee { animation: none; }

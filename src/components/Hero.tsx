@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useMenuData } from '../hooks/useMenuData';
 import { SplitImage } from './brand/SplitImage';
-import { PriceBurst } from './brand/PriceBurst';
-import { categoryIcon, lowestPrice, openStatus, startingPrice } from '../lib/menuMeta';
+import { formatKsh, lowestPrice, openStatus, startingPrice } from '../lib/menuMeta';
 
 interface HeroProps {
   onNavigateMenu: () => void;
@@ -17,10 +16,8 @@ interface Slide {
   eyebrow: string;
   lines: [string, string];
   body: string;
-  /** Full photo, used as a poster when there is no cut-out. */
+  /** Portrait photo, shown in the card at close to its native size so it stays sharp. */
   image: string;
-  /** Background-removed PNG: the food is mounted straight onto the black, like a sticker. */
-  cutout?: string;
   categoryId: string;
   /** Price the tag shows: a specific item, or the cheapest in the category. */
   priceItemId?: string;
@@ -34,7 +31,7 @@ const SLIDES: Slide[] = [
     eyebrow: 'Flame-grilled · built for sharing',
     lines: ['Fired up.', 'Piled high.'],
     body: 'Mbuzi choma, kuku choma, sausages, chips and ugali — barbecue platters made for the whole table.',
-    image: '/fresh off the fire.jpeg',
+    image: '/bbq-platters.jpeg',
     categoryId: 'bbq-platters',
     priceLabel: 'From',
   },
@@ -84,8 +81,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
   const status = useMemo(() => openStatus(), []);
 
   const slide = SLIDES[index];
-  const mounted = !!slide.cutout;
-  const TagIcon = categoryIcon(slide.categoryId);
 
   const price = useMemo(() => {
     if (slide.priceItemId) {
@@ -105,7 +100,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
 
   return (
     <section
-      className="relative overflow-hidden bg-black text-white"
+      className="bg-bm-cream text-bm-ink"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -113,106 +108,48 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
       aria-roledescription="carousel"
       aria-label="Featured at BakeMart"
     >
-      <div
-        className={
-          mounted
-            ? 'relative h-[46svh] min-h-[300px] w-full sm:h-[54svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]'
-            : 'absolute inset-0'
-        }
-      >
-        {mounted ? (
-          // Cut-out food mounted straight onto the matte black — no card, no frame, no fades.
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={slide.id}
-              src={slide.cutout}
-              alt={`${slide.tag} at BakeMart Coffee House`}
-              className="absolute inset-0 m-auto h-[86%] w-[90%] object-contain lg:h-[76%] lg:w-[88%]"
-              initial={{ opacity: 0, y: 48, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -32, scale: 0.97 }}
-              transition={{ duration: 0.7, ease: EASE }}
-            />
-          </AnimatePresence>
-        ) : (
-          <>
-            {previous !== null && (
-              <img src={SLIDES[previous].image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-            )}
-            <SplitImage
-              key={`${slide.id}-${cycle}`}
-              src={slide.image}
-              alt={`${slide.tag} at BakeMart Coffee House`}
-              strips={6}
-              trigger="mount"
-              priority
-              className="absolute inset-0"
-            />
-            {/* Poster photo fills the hero; soft scrims keep the copy legible without a black panel. */}
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0)_70%)] lg:hidden" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
-            <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.45)_35%,rgba(0,0,0,0)_65%)] lg:block" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black/50 to-transparent lg:block" />
-          </>
-        )}
+      <div className="mx-auto grid max-w-[1320px] gap-7 px-4 pb-12 pt-5 sm:px-6 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-10 md:pt-10 lg:gap-16 lg:px-8 lg:pb-16 lg:pt-12">
+        {/* Photo card: kept near the photos' native size instead of stretched edge to edge. */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-bm-sand md:order-2 md:aspect-auto md:h-[min(620px,70svh)]">
+          {previous !== null && (
+            <img src={SLIDES[previous].image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+          )}
+          <SplitImage
+            key={`${slide.id}-${cycle}`}
+            src={slide.image}
+            alt={`${slide.tag} at BakeMart Coffee House`}
+            strips={6}
+            trigger="mount"
+            priority
+            className="absolute inset-0"
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent" />
 
-        {/* The tag stays put across slides — only the figure on it changes. */}
-        {price !== null && (
-          <div className="absolute right-4 top-4 sm:right-6 sm:top-6 lg:right-10 lg:top-10">
-            <PriceBurst price={price} label={slide.priceLabel} size={100} className="sm:hidden" />
-            <PriceBurst price={price} label={slide.priceLabel} size={140} className="hidden sm:grid" />
-          </div>
-        )}
+          {/* Price written straight onto the top of the photo — no tag, no badge. */}
+          {price !== null && (
+            <p className="absolute right-5 top-4 text-right text-white sm:right-6 sm:top-5">
+              <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">{slide.priceLabel}</span>
+              <span className="mt-1 block font-display text-[2rem] leading-none tracking-[0.02em] sm:text-[2.4rem]">{formatKsh(price)}</span>
+            </p>
+          )}
+        </div>
 
-        <button
-          type="button"
-          onClick={() => onSelectCategory(slide.categoryId)}
-          className="group absolute left-4 top-4 flex items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-bm-ink sm:left-6 sm:top-6 lg:bottom-10 lg:left-auto lg:right-28 lg:top-auto lg:py-2 lg:pl-2 lg:pr-5"
-        >
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-bm-orange lg:h-10 lg:w-10">
-            <TagIcon className="h-5 w-5" />
-          </span>
-          <span className="text-left leading-tight">
-            <span className="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-bm-muted">Now serving</span>
-            <span className="block text-sm font-extrabold">{slide.tag}</span>
-          </span>
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </button>
-      </div>
-
-      {/* Copy sits on the black beside a cut-out, or straight over the poster photo */}
-      <div
-        className={`relative mx-auto max-w-[1320px] px-4 pb-10 sm:px-6 lg:mt-0 lg:flex lg:min-h-[calc(100svh-4.625rem)] lg:items-center lg:px-8 lg:py-16 ${
-          mounted ? '-mt-2' : 'flex min-h-[88svh] items-end pt-28'
-        }`}
-      >
-        <div className="lg:max-w-[600px]">
-          <span
-            className={`inline-flex items-center gap-2 rounded-[8px] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${
-              status.open ? 'bg-bm-orange/12 text-bm-orange' : 'bg-white/10 text-white/70'
-            }`}
-          >
+        <div>
+          <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bm-muted">
+            <span className={`h-2 w-2 rounded-full ${status.open ? 'bg-emerald-500' : 'bg-bm-muted/50'}`} />
             {status.label} · Moi Road, Nakuru
           </span>
 
           <AnimatePresence mode="wait">
-            <motion.div key={slide.id} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
-              <motion.p
-                className="mt-5 text-sm font-bold text-bm-orange sm:text-base"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                {slide.eyebrow}
-              </motion.p>
-              <h1 className="mt-2 font-display text-[3.7rem] uppercase leading-[0.86] text-white sm:text-[5.5rem] lg:text-[6.5rem] xl:text-[7.5rem]">
+            <motion.div key={slide.id} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+              <h1 className="mt-4 font-display text-[2.9rem] uppercase leading-[0.9] sm:text-[3.8rem] lg:text-[4.6rem] xl:text-[5.2rem]">
                 {slide.lines.map((line, i) => (
                   <span key={line} className="block overflow-hidden pb-1">
                     <motion.span
                       className={`block ${i === 1 ? 'text-bm-orange' : ''}`}
                       initial={{ y: '105%' }}
                       animate={{ y: 0 }}
-                      transition={{ duration: 0.8, ease: EASE, delay: 0.05 + i * 0.09 }}
+                      transition={{ duration: 0.7, ease: EASE, delay: 0.05 + i * 0.08 }}
                     >
                       {line}
                     </motion.span>
@@ -221,21 +158,21 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
                 <span className="sr-only"> — BakeMart Coffee House, coffee house and restaurant in Nakuru</span>
               </h1>
               <motion.p
-                className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75 sm:text-lg"
-                initial={{ opacity: 0, y: 12 }}
+                className="mt-4 max-w-md text-[15px] leading-relaxed text-bm-muted sm:text-base"
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE, delay: 0.25 }}
+                transition={{ duration: 0.5, ease: EASE, delay: 0.2 }}
               >
                 {slide.body}
               </motion.p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={onNavigateMenu}
-              className="group inline-flex items-center gap-2 rounded-full bg-bm-orange px-7 py-4 text-[15px] font-extrabold text-bm-ink transition-[background-color,transform] hover:bg-bm-orange-hot active:scale-95"
+              className="group inline-flex items-center gap-2 rounded-full bg-bm-orange px-6 py-3.5 text-sm font-extrabold text-bm-ink transition-[background-color,transform] hover:bg-bm-orange-hot active:scale-95"
             >
               Order now
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -243,13 +180,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
             <button
               type="button"
               onClick={() => onSelectCategory(slide.categoryId)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-4 text-[15px] font-extrabold text-white hover:border-white hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-full border border-bm-ink/20 px-6 py-3.5 text-sm font-extrabold text-bm-ink hover:border-bm-ink"
             >
               See {slide.tag}
             </button>
           </div>
 
-          <div className="mt-9 grid max-w-[560px] grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Choose a featured dish">
+          <div className="mt-8 grid max-w-[480px] grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Choose a featured dish">
             {SLIDES.map((s, i) => {
               const active = i === index;
               return (
@@ -261,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
                   onClick={() => goTo(i)}
                   className="group text-left"
                 >
-                  <span className="relative block h-1 overflow-hidden rounded-full bg-white/15">
+                  <span className="relative block h-[3px] overflow-hidden rounded-full bg-bm-ink/10">
                     {active ? (
                       <span
                         key={cycle}
@@ -270,13 +207,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
                         onAnimationEnd={advance}
                       />
                     ) : (
-                      <span className={`absolute inset-0 rounded-full ${i < index ? 'bg-white/40' : ''}`} />
+                      <span className={`absolute inset-0 rounded-full ${i < index ? 'bg-bm-ink/30' : ''}`} />
                     )}
                   </span>
                   <span
-                    className={`mt-2 hidden text-[12px] font-bold sm:block ${active ? 'text-white' : 'text-white/45 group-hover:text-white/80'}`}
+                    className={`mt-2 hidden text-[12px] font-bold sm:block ${active ? 'text-bm-ink' : 'text-bm-ink/45 group-hover:text-bm-ink/80'}`}
                   >
-                    <span className="mr-1.5 font-display text-bm-orange">0{i + 1}</span>
                     {s.tag}
                   </span>
                 </button>

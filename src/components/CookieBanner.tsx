@@ -55,7 +55,7 @@ export const CookieBanner: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[55] mx-auto max-w-md rounded-3xl bg-bm-coal p-5 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 sm:p-6 lg:inset-x-auto lg:bottom-6 lg:left-6 lg:mx-0 lg:w-[400px]"
+          className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[55] mx-auto max-w-md rounded-3xl bg-bm-coal p-5 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 sm:p-6 md:inset-x-auto md:bottom-6 md:left-6 md:mx-0 md:w-[400px]"
         >
           <div className="flex items-start gap-3">
             {customising ? (

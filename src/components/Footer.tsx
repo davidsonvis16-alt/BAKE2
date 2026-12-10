@@ -113,35 +113,28 @@ export const Footer: React.FC = () => {
   const categories = useMemo(() => orderCategories(CATEGORIES).slice(0, 7), []);
 
   return (
-    <footer className="bg-bm-ink pb-[calc(4rem+env(safe-area-inset-bottom))] text-white lg:pb-0">
-      <div className="bg-bm-orange text-bm-ink">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8 lg:py-16">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em]">Nakuru's own open kitchen</p>
-            <h2 className="mt-2 font-display text-[3rem] uppercase leading-[0.88] text-bm-ink sm:text-6xl lg:text-7xl">
-              Hungry? We're
-              <br />
-              open till 8.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+    <footer className="bg-bm-ink pb-[calc(4rem+env(safe-area-inset-bottom))] text-white md:pb-0">
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="text-sm text-white/70">Order for pickup or delivery, daily 7AM – 8PM.</p>
+          <div className="flex flex-wrap gap-2">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-bm-ink px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white hover:bg-bm-ember"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-4 py-2 text-xs font-bold text-white ring-1 ring-white/10 hover:bg-white/10"
             >
               Order on WhatsApp
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://www.glovoapp.com"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-bm-ink hover:bg-bm-cream"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-4 py-2 text-xs font-bold text-white ring-1 ring-white/10 hover:bg-white/10"
             >
               Get it on Glovo
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -221,8 +214,8 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="overflow-hidden border-t border-white/10 px-4 pb-[0.2em] pt-8 text-[20vw] sm:pt-12 lg:text-[15rem]" aria-hidden="true">
-        <p className="bm-extrude select-none whitespace-nowrap text-center font-display leading-[0.9] tracking-[0.03em] text-white">
+      <div className="overflow-hidden border-t border-white/10 bg-bm-coal px-4 pb-[0.2em] pt-8 text-[20vw] sm:pt-12 lg:text-[15rem]" aria-hidden="true">
+        <p className="bm-carve select-none whitespace-nowrap text-center font-display leading-[0.9] tracking-[0.03em]">
           BAKEMART
         </p>
       </div>
