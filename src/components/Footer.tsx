@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Clock, Copy, Facebook, Instagram, Mail, MapPin, Music2, Phone, Youtube } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, Copy, Facebook, Instagram, MapPin, Music2, Phone, Youtube } from 'lucide-react';
 import { CATEGORIES } from '../data/menuData';
 import { orderCategories, PHONE_DISPLAY, PHONE_TEL, shortCategoryName, whatsappLink } from '../lib/menuMeta';
 import { openCookieSettings } from '../lib/tracking';
@@ -8,7 +8,6 @@ import { openCookieSettings } from '../lib/tracking';
 const PAYBILL = { business: '247247', account: '0752114450' };
 const TILL = '5170287';
 const USSD = '*334#';
-const EMAIL = 'Salesbakemart.co.ke@gmail.com';
 
 const SOCIALS = [
   { href: 'https://www.instagram.com/bakemartcoffeehouse/', label: 'Instagram', icon: Instagram },
@@ -215,12 +214,6 @@ export const Footer: React.FC = () => {
                 {PHONE_DISPLAY}
               </a>
             </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-bm-orange" />
-              <a href={`mailto:${EMAIL}`} className="break-all hover:text-bm-orange">
-                {EMAIL}
-              </a>
-            </li>
           </ul>
           <div className="mt-5">
             <MpesaPayment />
@@ -242,8 +235,8 @@ export const Footer: React.FC = () => {
           </button>
           <p>
             Website by{' '}
-            <a href="https://portfolio-e-mu.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-white/75 underline underline-offset-2 hover:text-bm-orange">
-              Eden
+            <a href="https://tessy.co.ke" target="_blank" rel="noopener noreferrer" className="text-white/75 underline underline-offset-2 hover:text-bm-orange">
+              tessy.co.ke
             </a>
           </p>
         </div>

@@ -114,9 +114,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
       aria-label="Featured at BakeMart"
     >
       <div
-        className={`relative w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto ${
-          mounted ? 'h-[46svh] min-h-[300px] sm:h-[54svh] lg:w-[56%]' : 'h-[58svh] min-h-[340px] sm:h-[62svh] lg:w-[64%]'
-        }`}
+        className={
+          mounted
+            ? 'relative h-[46svh] min-h-[300px] w-full sm:h-[54svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]'
+            : 'absolute inset-0'
+        }
       >
         {mounted ? (
           // Cut-out food mounted straight onto the matte black — no card, no frame, no fades.
@@ -146,11 +148,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
               priority
               className="absolute inset-0"
             />
-            {/* Poster fades only touch the edges, so the food itself is shown as shot. */}
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_0%,rgba(0,0,0,0.85)_18%,rgba(0,0,0,0)_55%)] lg:hidden" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/60 to-transparent" />
-            <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,#000_0%,rgba(0,0,0,0.8)_14%,rgba(0,0,0,0)_48%)] lg:block" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-black to-transparent lg:block" />
+            {/* Poster photo fills the hero; soft scrims keep the copy legible without a black panel. */}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0)_70%)] lg:hidden" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.45)_35%,rgba(0,0,0,0)_65%)] lg:block" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black/50 to-transparent lg:block" />
           </>
         )}
 
@@ -178,10 +180,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
         </button>
       </div>
 
-      {/* Copy sits on the black; over a poster photo it overlaps the faded edge */}
+      {/* Copy sits on the black beside a cut-out, or straight over the poster photo */}
       <div
         className={`relative mx-auto max-w-[1320px] px-4 pb-10 sm:px-6 lg:mt-0 lg:flex lg:min-h-[calc(100svh-4.625rem)] lg:items-center lg:px-8 lg:py-16 ${
-          mounted ? '-mt-2' : '-mt-32 sm:-mt-40'
+          mounted ? '-mt-2' : 'flex min-h-[88svh] items-end pt-28'
         }`}
       >
         <div className="lg:max-w-[600px]">

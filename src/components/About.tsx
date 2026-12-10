@@ -119,12 +119,6 @@ export const About: React.FC = () => {
               >
                 Facebook
               </a>
-              <a
-                href="mailto:Salesbakemart.co.ke@gmail.com"
-                className="inline-flex items-center gap-2 bg-[#f8f1e5] text-[#000000] border border-[#e6d3c2] text-xs font-bold px-4 py-2.5 rounded-full hover:bg-[#f5efe7] transition-colors"
-              >
-                Email Us
-              </a>
             </div>
           </div>
         </div>
