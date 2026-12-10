@@ -1,12 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, Facebook, Heart, Instagram, MessageCircle, Music2, Phone, Search, X, Youtube } from 'lucide-react';
+import { ChevronDown, Clock, Facebook, Heart, Instagram, MessageCircle, Music2, Phone, Search, X, Youtube } from 'lucide-react';
 import CarvedLogo from './CarvedLogo';
 import { CATEGORIES } from '../data/menuData';
 import { useMenuData } from '../hooks/useMenuData';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { formatKsh, orderCategories, PHONE_TEL, shortCategoryName, startingPrice, whatsappLink } from '../lib/menuMeta';
 import { requestSearchFocus } from '../lib/searchFocus';
+import { clearSearchHistory, loadSearchHistory, saveSearch } from '../lib/searchHistory';
 
 export type ActivePage = 'home' | 'menu' | 'category' | 'reservation' | 'admin' | 'gallery' | 'about' | 'faq' | 'specials';
 
@@ -43,6 +44,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [megaOpen, setMegaOpen] = useState(false);
   const { menuItems } = useMenuData();
   const categories = useMemo(() => orderCategories(CATEGORIES), []);
+
+  // Placeholder reads "Search the menu", then quietly steps through the food on offer.
+  const hints = useMemo(() => ['Search the menu', ...categories.map(shortCategoryName)], [categories]);
+  const [hint, setHint] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setHint((i) => (i + 1) % hints.length), 2600);
+    return () => clearInterval(t);
+  }, [hints.length]);
   useScrollLock(mobileOpen);
 
   const links: { label: string; path: string; active: boolean }[] = [
@@ -65,6 +75,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   const searchMenu = (query: string) => {
     onSearchChange(query);
     if (activePage !== 'menu') onNavigate('/menu');
+  };
+
+  // Leaving the menu files what you typed under recent searches and clears the bar.
+  const [history, setHistory] = useState<string[]>(loadSearchHistory);
+  const [searchFocused, setSearchFocused] = useState(false);
+  const prevPage = useRef(activePage);
+  useEffect(() => {
+    const left = prevPage.current === 'menu' && activePage !== 'menu';
+    prevPage.current = activePage;
+    if (left && searchQuery.trim()) {
+      setHistory(saveSearch(searchQuery));
+      onSearchChange('');
+    }
+  }, [activePage]);
+
+  const pickRecent = (query: string) => {
+    setSearchFocused(false);
+    searchMenu(query);
   };
 
   const submitSearch = (e: React.FormEvent) => {
@@ -144,18 +172,49 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
           </div>
 
-          <form role="search" onSubmit={submitSearch} className="min-w-0">
+          <form role="search" onSubmit={submitSearch} className="relative min-w-0">
             <label className="flex h-11 w-full items-center gap-2.5 rounded-full border border-bm-ink/15 bg-white px-4 transition-colors focus-within:border-bm-ink">
               <Search className="h-[18px] w-[18px] shrink-0 text-bm-muted" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => searchMenu(e.target.value)}
-                placeholder="Search pizza, coffee, cakes…"
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
+                placeholder={hints[hint]}
                 aria-label="Search the menu"
-                className="min-w-0 flex-1 bg-transparent text-[14px] font-semibold text-bm-ink outline-none placeholder:font-medium placeholder:text-bm-muted [&::-webkit-search-cancel-button]:hidden"
+                className="min-w-0 flex-1 truncate bg-transparent text-[14px] font-semibold text-bm-ink outline-none placeholder:font-medium placeholder:text-bm-muted [&::-webkit-search-cancel-button]:hidden"
               />
             </label>
+
+            {searchFocused && !searchQuery && history.length > 0 && (
+              <div
+                className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-[14px] border border-bm-line bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)]"
+                onMouseDown={(e) => e.preventDefault()}
+              >
+                <div className="flex items-center justify-between px-4 pb-1 pt-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-bm-muted">Recent searches</span>
+                  <button
+                    type="button"
+                    onClick={() => setHistory(clearSearchHistory())}
+                    className="text-[12px] font-bold text-bm-muted hover:text-bm-orange"
+                  >
+                    Clear
+                  </button>
+                </div>
+                {history.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => pickRecent(q)}
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[14px] font-semibold text-bm-ink hover:bg-bm-cream"
+                  >
+                    <Clock className="h-4 w-4 shrink-0 text-bm-muted" />
+                    <span className="truncate">{q}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </form>
 
           <div className="flex items-center justify-end gap-1.5">
@@ -170,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Tablet: links get their own strip under the logo row. */}
+        {/* Tablet: links get their own strip under the search row. */}
         <nav className="hidden border-t border-bm-line md:block lg:hidden" aria-label="Main">
           <div className="mx-auto flex h-11 max-w-[1320px] items-center justify-center gap-1 px-6">
             {links.map((link) => (

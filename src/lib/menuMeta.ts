@@ -13,7 +13,7 @@ import {
   Soup,
   UtensilsCrossed,
 } from 'lucide-react';
-import type { Category, MenuItem } from '../types';
+import type { Category, MenuItem, MenuItemOption } from '../types';
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   'bakery-desserts': Cake,
@@ -74,6 +74,12 @@ export function orderCategories(categories: Category[]): Category[] {
 }
 
 export const hasOptions = (item: MenuItem) => !!item.options && item.options.length > 0;
+
+/** Pieces sold singly (chapati): one piece's price, derived from the serving price so admin price edits carry through. */
+export const pieceOption = (item: MenuItem): MenuItemOption | undefined =>
+  item.unit && item.unitsPerServing
+    ? { name: `per ${item.unit}`, price: Math.round(item.price / item.unitsPerServing) }
+    : undefined;
 
 export const lowestPrice = (item: MenuItem) =>
   hasOptions(item) ? Math.min(...item.options!.map((o) => o.price)) : item.price;

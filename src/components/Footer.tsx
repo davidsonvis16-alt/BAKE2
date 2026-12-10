@@ -99,7 +99,7 @@ const MpesaPayment: React.FC = () => {
         ))}
       </div>
       <a
-        href={`tel:${USSD}`}
+        href={`tel:${encodeURIComponent(USSD)}`}
         className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#00A651] py-2.5 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-[#009245]"
       >
         <Phone className="h-3.5 w-3.5" />

@@ -19,6 +19,9 @@ export interface MenuItem {
   description?: string;
   badge?: 'Popular' | 'Chef Special' | 'Healthy' | 'Low Carb';
   options?: MenuItemOption[];
+  /** Sold by the piece (e.g. 'chapati'): `price` buys `unitsPerServing` pieces, and customers pick how many. */
+  unit?: string;
+  unitsPerServing?: number;
   image?: string;
 }
 

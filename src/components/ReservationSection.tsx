@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, Clock, Users, Phone, User, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { ReservationFormData } from '../types';
+import { normalizeKenyanPhone, PHONE_ERROR } from '../lib/phone';
 
 interface ReservationSectionProps {
   headingLevel?: 1 | 2;
@@ -19,14 +20,21 @@ export const ReservationSection: React.FC<ReservationSectionProps> = ({ headingL
 
   const [submitted, setSubmitted] = useState(false);
 
+  const [phoneError, setPhoneError] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const phone = normalizeKenyanPhone(formData.phone);
+    if (!phone) {
+      setPhoneError(true);
+      return;
+    }
 
     // Construct formatted WhatsApp reservation message
     const message = `*TABLE RESERVATION - BAKEMART COFFEE HOUSE*
 ----------------------------------
 *Name:* ${formData.name}
-*Phone:* ${formData.phone}
+*Phone:* ${phone}
 *Date:* ${formData.date}
 *Time:* ${formData.time}
 *Guests:* ${formData.guests} Person(s)
@@ -137,10 +145,15 @@ ${formData.specialRequests ? `*Special Request:* ${formData.specialRequests}\n` 
                         required
                         placeholder="e.g. 0712 345 678"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-white border border-[#D8C7B0] focus:border-[#000000] text-xs text-[#000000] rounded-xl pl-9 pr-3 py-2.5 outline-hidden"
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (phoneError) setPhoneError(!normalizeKenyanPhone(e.target.value));
+                        }}
+                        aria-invalid={phoneError}
+                        className={`w-full bg-white border ${phoneError ? 'border-bm-flame' : 'border-[#D8C7B0]'} focus:border-[#000000] text-xs text-[#000000] rounded-xl pl-9 pr-3 py-2.5 outline-hidden`}
                       />
                     </div>
+                    {phoneError && <p className="mt-1 text-[11px] font-bold text-bm-flame">{PHONE_ERROR}</p>}
                   </div>
                 </div>
 

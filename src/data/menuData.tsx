@@ -220,7 +220,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'br11', name: 'Samosa', category: 'breakfast', price: 80, image: '/Beef-Samosa.jpg', description: 'Crispy triangular pastry filled with spiced minced beef.' },
   { id: 'br13', name: 'Pancakes', category: 'breakfast', price: 120, description: 'Soft, fluffy pancakes stacked and ready for syrup.' },
   { id: 'br14', name: 'Mixed Wedges', category: 'breakfast', price: 250, description: 'Golden potato and arrowroot wedges, lightly seasoned.' },
-  { id: 'br15', name: 'Chapati', category: 'breakfast', price: 50, image: '/Chapati.jpg', description: 'Warm, flaky Kenyan-style chapati, served fresh.' },
+  { id: 'br15', name: 'Chapati', category: 'breakfast', price: 80, unit: 'chapati', unitsPerServing: 4, image: '/Chapati.jpg', description: 'Warm, flaky Kenyan-style chapati, served fresh. 4 for KSh 80, or KSh 20 each.' },
   { id: 'br16', name: 'Veggie Sandwich', category: 'breakfast', price: 100, description: 'Toasted sandwich packed with fresh vegetables.' },
   { id: 'br17', name: 'Smocha', category: 'breakfast', price: 150, description: 'Chapati wrapped around a smoky sausage, toasted.' },
 

@@ -56,13 +56,15 @@ export const MenuCard: React.FC<MenuCardProps> = ({
   const [loaded, setLoaded] = useState(false);
 
   const withOptions = hasOptions(item);
+  // Sizes and by-the-piece items are chosen in the preview, not added straight from the card.
+  const pickInPreview = withOptions || !!item.unit;
   const price = lowestPrice(item);
   const showImage = !!item.image && !imageFailed;
   const feature = variant === 'feature';
 
   const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    if (withOptions) {
+    if (pickInPreview) {
       onOpenItem(item);
       return;
     }
@@ -144,10 +146,13 @@ export const MenuCard: React.FC<MenuCardProps> = ({
             )}
             <span className={`block whitespace-nowrap font-display text-bm-ink ${feature ? 'text-2xl' : 'text-lg sm:text-xl'}`}>
               {formatKsh(price)}
+              {item.unitsPerServing && (
+                <span className="ml-1 font-sans text-[11px] font-bold text-bm-muted">/ {item.unitsPerServing} pcs</span>
+              )}
             </span>
           </div>
 
-          {quantity > 0 && !withOptions ? (
+          {quantity > 0 && !pickInPreview ? (
             <div className="flex shrink-0 items-center rounded-full bg-bm-ink p-1 text-white">
               <button
                 type="button"
@@ -175,10 +180,10 @@ export const MenuCard: React.FC<MenuCardProps> = ({
               type="button"
               onClick={handleAdd}
               className="relative flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-bm-orange px-2.5 text-[13px] font-extrabold text-bm-ink transition-[background-color,transform] hover:bg-bm-orange-hot active:scale-95 sm:h-10 sm:px-4"
-              aria-label={withOptions ? `Choose a size for ${item.name}` : `Add ${item.name} to order`}
+              aria-label={withOptions ? `Choose a size for ${item.name}` : item.unit ? `Choose how many ${item.unit}s` : `Add ${item.name} to order`}
             >
               <Plus className="h-4 w-4" strokeWidth={3} />
-              <span className="hidden sm:inline">{withOptions ? 'Choose' : 'Add'}</span>
+              <span className="hidden sm:inline">{pickInPreview ? 'Choose' : 'Add'}</span>
               {quantity > 0 && (
                 <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-bm-ink px-1 text-[10px] text-white">
                   {quantity}

@@ -4,7 +4,7 @@ import { Heart, Plus, Trash2, X } from 'lucide-react';
 import { MenuItem } from '../types';
 import { useCartAnimation } from './CartAnimation';
 import { useScrollLock } from '../hooks/useScrollLock';
-import { categoryIcon, formatKsh, hasOptions, lowestPrice } from '../lib/menuMeta';
+import { categoryIcon, formatKsh, hasOptions, lowestPrice, pieceOption } from '../lib/menuMeta';
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -86,7 +86,9 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                         type="button"
                         onClick={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
-                          onAddToCart(item);
+                          const piece = pieceOption(item);
+                          if (piece) for (let i = 0; i < item.unitsPerServing!; i++) onAddToCart(item, piece);
+                          else onAddToCart(item);
                           triggerFly(rect);
                         }}
                         className="flex h-9 items-center gap-1 rounded-full bg-bm-orange px-3.5 text-xs font-extrabold text-bm-ink hover:bg-bm-orange-hot"

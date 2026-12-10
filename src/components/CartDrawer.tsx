@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { CartItem } from '../types';
 import { OrderTicket } from './OrderTicket';
 import { generateSecureOrderId } from '../utils/ids';
+import { normalizeKenyanPhone, PHONE_ERROR } from '../lib/phone';
 import { supabase } from '../lib/supabase';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { categoryIcon, formatKsh } from '../lib/menuMeta';
@@ -40,6 +41,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [orderType, setOrderType] = useState<'dine-in' | 'takeaway' | 'delivery'>('dine-in');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [phoneError, setPhoneError] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [tableNumber, setTableNumber] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
@@ -72,13 +74,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const grandTotal = subtotal + deliveryFee;
   const itemCount = cartItems.reduce((a, b) => a + b.quantity, 0);
 
+  const validPhone = normalizeKenyanPhone(customerPhone);
+
+  // A real phone number is required before the order goes out, so staff can call back and fake orders are harder.
   const handleCheckoutWhatsApp = () => {
     if (cartItems.length === 0) return;
+    if (!validPhone) {
+      setPhoneError(true);
+      document.getElementById('checkout-phone')?.focus();
+      return;
+    }
     setSentStatus('idle');
     setShowTicket(true);
   };
 
   const confirmAndSendWhatsApp = async () => {
+    if (!validPhone) return;
     setSentStatus('sent');
     setShowTicket(false);
 
@@ -147,7 +158,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     orderDetails += `----------------------------------\n`;
     orderDetails += `*Order Type:* ${orderType.toUpperCase()}\n`;
     if (customerName) orderDetails += `*Customer Name:* ${customerName}\n`;
-    if (customerPhone) orderDetails += `*Phone Number:* ${customerPhone}\n`;
+    orderDetails += `*Phone Number:* ${validPhone}\n`;
 
     if (orderType === 'dine-in' && tableNumber) {
       orderDetails += `*Table Number:* Table ${tableNumber}\n`;
@@ -324,8 +335,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div className="space-y-2.5">
                     <div className="grid grid-cols-2 gap-2.5">
                       <input type="text" placeholder="Your name" value={customerName} onChange={(e) => setCustomerName(e.target.value)} className={fieldClass} />
-                      <input type="tel" placeholder="Phone number" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} className={fieldClass} />
+                      <input
+                        id="checkout-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        placeholder="Phone number"
+                        value={customerPhone}
+                        onChange={(e) => setCustomerPhone(e.target.value)}
+                        onBlur={() => setPhoneError(customerPhone.trim() !== '' && !validPhone)}
+                        aria-invalid={phoneError}
+                        aria-describedby={phoneError ? 'checkout-phone-error' : undefined}
+                        className={`${fieldClass} ${phoneError ? 'border-bm-flame focus:border-bm-flame' : ''}`}
+                      />
                     </div>
+                    {phoneError && !validPhone && (
+                      <p id="checkout-phone-error" className="text-xs font-bold text-bm-flame">
+                        {PHONE_ERROR}
+                      </p>
+                    )}
                     {orderType === 'dine-in' && (
                       <input type="text" placeholder="Table number (optional)" value={tableNumber} onChange={(e) => setTableNumber(e.target.value)} className={fieldClass} />
                     )}
@@ -381,7 +409,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         M-Pesa › Lipa na M-Pesa › <strong>Pay Bill</strong> or <strong>Buy Goods & Services</strong>
                       </p>
                       <a
-                        href="tel:*334#"
+                        href="tel:*334%23"
                         className="flex items-center justify-center gap-2 rounded-full bg-[#00A651] py-3 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-[#009245]"
                       >
                         <Phone className="h-3.5 w-3.5" />
@@ -434,7 +462,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             deliveryFee={deliveryFee}
             orderNotes={orderNotes}
             customerName={customerName}
-            customerPhone={customerPhone}
+            customerPhone={validPhone ?? customerPhone}
             onConfirmSend={confirmAndSendWhatsApp}
             onCancelOrder={() => {
               setShowTicket(false);

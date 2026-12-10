@@ -8,7 +8,7 @@ import { FoodPreviewModal } from '../FoodPreviewModal';
 import { PriceBurst } from '../brand/PriceBurst';
 import { Reveal } from '../brand/Reveal';
 import { SectionHeading } from '../brand/SectionHeading';
-import { formatKsh, hasOptions, lowestPrice } from '../../lib/menuMeta';
+import { formatKsh, hasOptions, lowestPrice, pieceOption } from '../../lib/menuMeta';
 
 interface DealsBandProps {
   onAddToCart: (item: MenuItem, selectedOption?: MenuItemOption) => void;
@@ -45,7 +45,9 @@ export const DealsBand: React.FC<DealsBandProps> = ({ onAddToCart, onSelectCateg
       setPreviewItem(item);
       return;
     }
-    onAddToCart(item);
+    const piece = pieceOption(item);
+    if (piece) for (let i = 0; i < item.unitsPerServing!; i++) onAddToCart(item, piece);
+    else onAddToCart(item);
     triggerFly(e.currentTarget.getBoundingClientRect());
   };
 

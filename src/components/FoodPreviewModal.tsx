@@ -5,7 +5,7 @@ import { MenuItem, MenuItemOption } from '../types';
 import { useCartAnimation } from './CartAnimation';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { CATEGORIES } from '../data/menuData';
-import { formatKsh } from '../lib/menuMeta';
+import { formatKsh, pieceOption } from '../lib/menuMeta';
 import { FoodArtFallback } from './menu/MenuCard';
 
 interface FoodPreviewModalProps {
@@ -15,8 +15,9 @@ interface FoodPreviewModalProps {
 }
 
 export const FoodPreviewModal: React.FC<FoodPreviewModalProps> = ({ item, onClose, onAddToCart }) => {
-  const [selectedOption, setSelectedOption] = useState<MenuItemOption | undefined>(item.options?.[0]);
-  const [quantity, setQuantity] = useState(1);
+  const piece = pieceOption(item);
+  const [selectedOption, setSelectedOption] = useState<MenuItemOption | undefined>(piece ?? item.options?.[0]);
+  const [quantity, setQuantity] = useState(piece ? item.unitsPerServing! : 1);
   const [added, setAdded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const { triggerFly } = useCartAnimation();
@@ -123,7 +124,18 @@ export const FoodPreviewModal: React.FC<FoodPreviewModalProps> = ({ item, onClos
             )}
 
             <div className="flex items-center justify-between rounded-2xl bg-white p-3 ring-1 ring-bm-line">
-              <span className="pl-1 text-sm font-bold text-bm-ink">Quantity</span>
+              <span className="pl-1 text-sm font-bold text-bm-ink">
+                {piece ? (
+                  <>
+                    How many {item.unit}s?
+                    <span className="block text-xs font-semibold text-bm-muted">
+                      {formatKsh(unitPrice)} each · {item.unitsPerServing} for {formatKsh(item.price)}
+                    </span>
+                  </>
+                ) : (
+                  'Quantity'
+                )}
+              </span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -161,7 +173,7 @@ export const FoodPreviewModal: React.FC<FoodPreviewModalProps> = ({ item, onClos
             >
               <span className="flex items-center gap-2">
                 {added ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5" strokeWidth={3} />}
-                {added ? 'Added to your order' : `Add ${quantity} to order`}
+                {added ? 'Added to your order' : piece ? `Add ${quantity} ${item.unit}${quantity === 1 ? '' : 's'}` : `Add ${quantity} to order`}
               </span>
               <span className="font-display text-xl">{formatKsh(unitPrice * quantity)}</span>
             </button>
