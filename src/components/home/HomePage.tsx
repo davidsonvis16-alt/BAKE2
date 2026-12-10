@@ -1,7 +1,6 @@
 import React from 'react';
 import { CartItem, MenuItem, MenuItemOption } from '../../types';
 import { Hero } from '../Hero';
-import { Marquee } from '../brand/Marquee';
 import { CategoryRail } from './CategoryRail';
 import { FanFavourites } from './FanFavourites';
 import { SplitStory } from './SplitStory';
@@ -18,8 +17,6 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-const TICKER = ['Fresh daily', 'Open kitchen', 'Moi Road, Nakuru', 'Order on WhatsApp', 'Delivery on Glovo', 'M-Pesa accepted'];
-
 export const HomePage: React.FC<HomePageProps> = ({
   cartItems,
   wishlistIds,
@@ -33,7 +30,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <>
       <Hero onNavigateMenu={() => onNavigate('/menu')} onSelectCategory={selectCategory} />
-      <Marquee items={TICKER} className="bg-bm-orange py-3.5 text-bm-ink" itemClassName="text-xl sm:text-2xl" />
       <CategoryRail onSelectCategory={selectCategory} onNavigateMenu={() => onNavigate('/menu')} />
       <FanFavourites
         cartItems={cartItems}
