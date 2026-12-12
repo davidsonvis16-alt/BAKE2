@@ -183,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onBlur={() => setSearchFocused(false)}
                 placeholder={hints[hint]}
                 aria-label="Search the menu"
-                className="min-w-0 flex-1 truncate bg-transparent text-[14px] font-semibold text-bm-ink outline-none placeholder:font-medium placeholder:text-bm-muted [&::-webkit-search-cancel-button]:hidden"
+                className="min-w-0 flex-1 appearance-none truncate bg-transparent text-[14px] font-semibold text-bm-ink outline-none placeholder:font-medium placeholder:text-bm-muted [&::-webkit-search-cancel-button]:hidden"
               />
             </label>
 
