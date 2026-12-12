@@ -109,27 +109,38 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
       aria-label="Featured at BakeMart"
     >
       <div className="mx-auto grid max-w-[1320px] gap-7 px-4 pb-12 pt-5 sm:px-6 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-10 md:pt-10 lg:gap-16 lg:px-8 lg:pb-16 lg:pt-12">
-        {/* Photo card: kept near the photos' native size instead of stretched edge to edge. */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-bm-sand md:order-2 md:aspect-auto md:h-[min(620px,70svh)]">
-          {previous !== null && (
-            <img src={SLIDES[previous].image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-          )}
-          <SplitImage
-            key={`${slide.id}-${cycle}`}
-            src={slide.image}
-            alt={`${slide.tag} at BakeMart Coffee House`}
-            strips={6}
-            trigger="mount"
-            priority
-            className="absolute inset-0"
-          />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent" />
+        {/* Square photo printed onto the page: no frame or corners, edges feathered into the cream. */}
+        <div className="w-full md:order-2 md:max-w-[min(620px,70svh)] md:justify-self-end">
+          <div
+            className="relative aspect-square w-full overflow-hidden"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent)',
+              maskComposite: 'intersect',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent)',
+              WebkitMaskComposite: 'source-in',
+            }}
+          >
+            {previous !== null && (
+              <img src={SLIDES[previous].image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+            )}
+            <SplitImage
+              key={`${slide.id}-${cycle}`}
+              src={slide.image}
+              alt={`${slide.tag} at BakeMart Coffee House`}
+              strips={6}
+              trigger="mount"
+              priority
+              className="absolute inset-0"
+            />
+          </div>
 
-          {/* Price written straight onto the top of the photo — no tag, no badge. */}
+          {/* Price written on the page under the photo, like a caption. */}
           {price !== null && (
-            <p className="absolute right-5 top-4 text-right text-white sm:right-6 sm:top-5">
-              <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">{slide.priceLabel}</span>
-              <span className="mt-1 block font-display text-[2rem] leading-none tracking-[0.02em] sm:text-[2.4rem]">{formatKsh(price)}</span>
+            <p className="-mt-2 flex items-baseline justify-end gap-3 text-right text-bm-ink">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bm-muted">{slide.priceLabel}</span>
+              <span className="font-display text-[2rem] leading-none tracking-[0.02em] sm:text-[2.4rem]">{formatKsh(price)}</span>
             </p>
           )}
         </div>
