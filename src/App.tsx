@@ -340,7 +340,7 @@ export default function App() {
           onMenuOpenChange={setIsMoreOpen}
         />
         <main className="flex-1">{page}</main>
-        <Footer />
+        <Footer cartDockVisible={totalCartCount > 0} />
       </div>
 
       <MobileBottomNav

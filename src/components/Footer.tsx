@@ -109,11 +109,16 @@ const MpesaPayment: React.FC = () => {
   );
 };
 
-export const Footer: React.FC = () => {
+/** `cartDockVisible`: the floating cart bar is up, so leave room for it below the last footer line. */
+export const Footer: React.FC<{ cartDockVisible?: boolean }> = ({ cartDockVisible = false }) => {
   const categories = useMemo(() => orderCategories(CATEGORIES).slice(0, 7), []);
 
   return (
-    <footer className="bg-bm-ink pb-[calc(4rem+env(safe-area-inset-bottom))] text-white md:pb-0">
+    <footer
+      className={`bg-bm-ink text-white ${
+        cartDockVisible ? 'pb-[calc(9rem+env(safe-area-inset-bottom))] md:pb-28' : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0'
+      }`}
+    >
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="text-sm text-white/70">Order for pickup or delivery, daily 7AM – 8PM.</p>
