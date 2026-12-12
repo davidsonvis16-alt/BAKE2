@@ -109,13 +109,16 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateMenu, onSelectCategory }) 
             />
           </div>
 
-          {/* Price written on the page under the photo, like a caption. */}
-          {price !== null && (
-            <p className="mt-3 flex items-baseline justify-end gap-3 text-right text-bm-ink">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bm-muted">{slide.priceLabel}</span>
-              <span className="font-display text-[2rem] leading-none tracking-[0.02em] sm:text-[2.4rem]">{formatKsh(price)}</span>
-            </p>
-          )}
+          {/* Caption under the photo: the dish on the left, its price on the right. */}
+          <p className="mt-3 flex items-baseline justify-between gap-4 text-bm-ink">
+            <span className="font-display text-[1.3rem] uppercase leading-none tracking-[0.03em] sm:text-[1.5rem]">{slide.tag}</span>
+            {price !== null && (
+              <span className="flex items-baseline gap-3">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bm-muted">{slide.priceLabel}</span>
+                <span className="font-display text-[2rem] leading-none tracking-[0.02em] sm:text-[2.4rem]">{formatKsh(price)}</span>
+              </span>
+            )}
+          </p>
         </div>
 
         <div>
