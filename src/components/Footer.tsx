@@ -232,9 +232,9 @@ export const Footer: React.FC<{ cartDockVisible?: boolean }> = ({ cartDockVisibl
             Cookie settings
           </button>
           <p>
-            Website by{' '}
+            Created by{' '}
             <a href="https://tessy.co.ke" target="_blank" rel="noopener noreferrer" className="text-white/75 underline underline-offset-2 hover:text-bm-orange">
-              tessy.co.ke
+              Tessy
             </a>
           </p>
         </div>
